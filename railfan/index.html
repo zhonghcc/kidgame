@@ -134,26 +134,26 @@ const BODY_Y=1.18,BODY_H=2.86,DSL_Y=1.4,DSL_H=3.02,WHEEL_R=.43;
    top: 车顶/鼻梁高度系数  bot: 下颌抬升量(米)  wid: 半宽系数
    数值均从实拍侧视/俯视轮廓逐点比对得出 */
 const NOSE={
- bf:{len:6.9,
-  top:[[0,1],[.10,.998],[.22,.987],[.34,.962],[.46,.920],[.56,.860],[.65,.780],[.73,.678],[.80,.558],[.86,.430],[.91,.302],[.955,.152],[1,.012]],
-  bot:[[0,0],[.30,-.010],[.50,-.030],[.65,-.070],[.78,-.130],[.88,-.190],[.95,-.250],[1,-.300]],
-  wid:[[0,1],[.10,.996],[.22,.978],[.34,.947],[.46,.900],[.58,.834],[.68,.752],[.77,.654],[.85,.540],[.91,.412],[.955,.272],[.985,.150],[1,.078]],
-  canopy:{a:.545,b:.928,backLo:.505,backHi:.775,pLo:.415,pHi:.925,tint:"#131c22",frame:"#0b0f12"}},
- al:{len:7.4,
-  top:[[0,1],[.09,.999],[.20,.994],[.34,.981],[.47,.954],[.58,.909],[.68,.842],[.77,.752],[.84,.645],[.90,.523],[.945,.400],[.975,.262],[1,.120]],
-  bot:[[0,0],[.34,-.008],[.52,-.026],[.66,-.062],[.78,-.108],[.87,-.158],[.94,-.212],[1,-.280]],
-  wid:[[0,1],[.10,.996],[.24,.976],[.36,.943],[.48,.898],[.59,.838],[.69,.762],[.78,.668],[.86,.558],[.91,.448],[.95,.330],[.98,.235],[1,.170]],
-  canopy:{a:.700,b:.905,backLo:.585,backHi:.840,pLo:.520,pHi:.790,tint:"#0e161c",frame:"#0a0e11",round:true}},
- bg:{len:5.6,
-  top:[[0,1],[.14,.998],[.28,.987],[.42,.960],[.55,.908],[.66,.831],[.76,.724],[.845,.590],[.915,.430],[.965,.235],[1,.030]],
+ bf:{len:7.4,
+  top:[[0,1],[.09,.998],[.20,.988],[.32,.966],[.44,.928],[.55,.872],[.65,.794],[.74,.694],[.82,.570],[.88,.438],[.93,.300],[.968,.150],[1,.012]],
+  bot:[[0,0],[.28,-.010],[.48,-.030],[.64,-.070],[.78,-.135],[.88,-.198],[.95,-.258],[1,-.310]],
+  wid:[[0,1],[.09,.994],[.20,.972],[.32,.938],[.44,.888],[.56,.818],[.66,.734],[.75,.636],[.83,.524],[.90,.400],[.945,.272],[.978,.148],[1,.045]],
+  canopy:{a:.505,b:.862,backLo:.495,backHi:.795,pLo:.470,pHi:.900,tint:"#131c22",frame:"#0b0f12"}},
+ al:{len:7.9,
+  top:[[0,1],[.08,.999],[.18,.994],[.32,.980],[.45,.952],[.57,.906],[.67,.838],[.76,.748],[.84,.636],[.90,.512],[.945,.388],[.975,.248],[1,.110]],
+  bot:[[0,0],[.32,-.008],[.50,-.026],[.64,-.062],[.77,-.110],[.87,-.162],[.94,-.215],[1,-.285]],
+  wid:[[0,1],[.09,.994],[.22,.972],[.34,.938],[.46,.890],[.58,.826],[.68,.748],[.77,.652],[.85,.540],[.905,.428],[.945,.306],[.978,.190],[1,.100]],
+  canopy:{a:.660,b:.820,backLo:.585,backHi:.845,pLo:.520,pHi:.800,tint:"#0e161c",frame:"#0a0e11",round:true}},
+ bg:{len:6.0,
+  top:[[0,1],[.13,.998],[.26,.986],[.40,.958],[.53,.904],[.64,.826],[.74,.718],[.83,.582],[.90,.422],[.955,.230],[1,.028]],
   bot:[[0,0],[.36,-.008],[.54,-.026],[.68,-.060],[.80,-.108],[.88,-.160],[.94,-.215],[1,-.280]],
-  wid:[[0,1],[.12,.996],[.26,.982],[.40,.952],[.52,.910],[.63,.852],[.73,.775],[.815,.676],[.88,.558],[.93,.418],[.965,.258],[1,.138]],
-  canopy:{a:.560,b:.825,backLo:.492,backHi:.768,pLo:.400,pHi:.918,tint:"#0d151a",frame:"#0a0e11"}},
- "6f":{len:4.4,
-  top:[[0,1],[.16,.998],[.32,.985],[.46,.953],[.58,.895],[.69,.808],[.785,.683],[.86,.527],[.925,.345],[.97,.150],[1,.025]],
+  wid:[[0,1],[.11,.994],[.24,.976],[.38,.944],[.50,.900],[.61,.840],[.72,.760],[.81,.660],[.875,.542],[.93,.408],[.965,.238],[1,.080]],
+  canopy:{a:.550,b:.818,backLo:.492,backHi:.772,pLo:.432,pHi:.908,tint:"#0d151a",frame:"#0a0e11"}},
+ "6f":{len:4.8,
+  top:[[0,1],[.15,.998],[.30,.984],[.44,.950],[.56,.890],[.67,.802],[.77,.678],[.845,.522],[.915,.340],[.965,.148],[1,.024]],
   bot:[[0,0],[.38,-.008],[.56,-.024],[.70,-.055],[.80,-.098],[.88,-.148],[.94,-.200],[1,-.260]],
-  wid:[[0,1],[.14,.996],[.30,.980],[.44,.948],[.56,.903],[.67,.840],[.77,.756],[.85,.640],[.915,.500],[.96,.315],[1,.148]],
-  canopy:{a:.535,b:.862,backLo:.478,backHi:.778,pLo:.392,pHi:.922,tint:"#0e171d",frame:"#0a0e11"}}
+  wid:[[0,1],[.13,.994],[.28,.978],[.42,.944],[.54,.898],[.65,.834],[.75,.748],[.835,.632],[.905,.494],[.955,.300],[1,.088]],
+  canopy:{a:.525,b:.800,backLo:.478,backHi:.780,pLo:.500,pHi:.900,tint:"#0e171d",frame:"#0a0e11"}}
 };
 NOSE.bg5768=NOSE.bg;NOSE.bg5007=NOSE.bg;
 function noseCurve(tbl,tn){const n=tbl.length;if(tn<=tbl[0][0])return tbl[0][1];if(tn>=tbl[n-1][0])return tbl[n-1][1];
@@ -464,11 +464,11 @@ function addPantograph(k,x,ry){
 /* ===== 车头特征件：曲面风挡、车灯、后视镜、排障器 ===== */
 const NOSE_LAMP={
  bf:[{cx:.838,cy:.250,hw:.062,hh:.034,kind:"led"}],
- al:[{cx:.845,cy:.215,hw:.048,hh:.058,kind:"round"}],
- bg:[{cx:.802,cy:.322,hw:.055,hh:.048,kind:"slant"}],
- "6f":[{cx:.806,cy:.305,hw:.058,hh:.050,kind:"slant"}],
- bg5768:[{cx:.802,cy:.322,hw:.055,hh:.048,kind:"slant"}],
- bg5007:[{cx:.802,cy:.322,hw:.055,hh:.048,kind:"slant"}]
+ al:[{cx:.845,cy:.285,hw:.042,hh:.050,kind:"round"}],
+ bg:[{cx:.802,cy:.322,hw:.047,hh:.041,kind:"slant"}],
+ "6f":[{cx:.806,cy:.305,hw:.050,hh:.044,kind:"slant"}],
+ bg5768:[{cx:.802,cy:.322,hw:.047,hh:.041,kind:"slant"}],
+ bg5007:[{cx:.802,cy:.322,hw:.047,hh:.041,kind:"slant"}]
 };
 let NOSE_LAMPMATS=[];
 function addNoseDetails(t,body){
@@ -487,7 +487,8 @@ function addNoseDetails(t,body){
     const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,18),mat);
     m.scale.set(rx,ry,dz);m.position.set(P.x,P.y+Nn.y*off,sd*(P.z+Nn.z*off));
     m.rotation.z=sd*sk;m.castShadow=false;body.add(m)};
-   mk(frame,lenM*1.30,hM*1.85,.050,.004);
+   const fs=l.kind==="round"?[1.62,2.15]:[1.48,1.95];
+   mk(frame,lenM*fs[0],hM*fs[1],.050,.004);
    mk(lamp,lenM,hM*1.30,.062,.024);
   });
  });
@@ -524,7 +525,7 @@ function buildEmuCar(t,role,i){const g=new THREE.Group(),body=new THREE.Group();
  body.add(meshOf(loft(P,st,W),bodyMat(emuTex(t,lead),lv.metal,t,lead?"L":"C")));
  const em=bodyMat(endTex(t,lv.body),lv.metal,t,"E");body.add(meshOf(capGeo(P,st[0],W,false),em));if(!lead)body.add(meshOf(capGeo(P,st[st.length-1],W,true),em));
  if(lead){body.add(meshOf(capGeo(P,st[st.length-1],W,true),em));addNoseDetails(t,body)}
- const k=new Kit(),skirt=mat("skirt-"+t.id,lv.lower,.5,.3),dark=mat("underdark","#24292b",.75,.3),fb=lead?L/2-N.len+2.5:3.9;
+ const k=new Kit(),skirt=mat("skirt-"+t.id,lv.lower,.5,.3),dark=mat("underdark","#24292b",.75,.3),fb=lead?Math.max(1.5,L/2-N.len+3.0):3.9;
  const segs=lead?[[-L/2+.05,-5.45],[-2.35,fb-1.6]]:[[-L/2+.05,-5.45],[-2.35,2.35],[5.45,L/2-.05]];
  segs.forEach(s=>{if(s[1]-s[0]<.1)return;const len=s[1]-s[0],cx=(s[0]+s[1])/2;[-1,1].forEach(sd=>k.box(skirt,len,.42,.05,cx,BODY_Y-.18,sd*1.33));k.box(dark,len,.10,2.55,cx,BODY_Y-.36,0)});
  k.box(dark,L-.4,.20,2.3,0,BODY_Y-.10,0);k.box(dark,L-.3,.09,2.44,0,BODY_Y-.02,0);
@@ -534,7 +535,7 @@ function buildEmuCar(t,role,i){const g=new THREE.Group(),body=new THREE.Group();
  [-3.9,fb].forEach(x=>{const b=bogieTemplate("emu").clone();b.position.x=x;body.add(b)});
  if(lead){const s=emuStation(t,.82),py=.335,y=s.yb+py*(s.yt-s.yb),z=zAt(P,py)*W*s.zs*.96;[-1,1].forEach(sd=>addGlow(body,s.x+.14,y,sd*z,role==="lead"?"head":"tail",t))}
  if(role==="tail"){body.rotation.y=Math.PI;body.traverse(o=>{if(o.userData.wheel)o.userData.dir=-1})}
- if(i>0){const b=meshOf(bellowsGeo(P,W,L/2-.02,SPACING-L+.04),mat("rubber","#1d2123",.9,.05));g.add(b)}
+ if(i>0&&role!=="lead"){const b=meshOf(bellowsGeo(P,W,L/2-.02,SPACING-L+.04),mat("rubber","#1d2123",.9,.05));g.add(b)}
  return g}
 function buildLoco(t){const g=new THREE.Group(),P=profile("box"),W=3.1,L=CAR_L,yb=DSL_Y,H=DSL_H,yt=yb+H;
  const st=[{x:-L/2,zs:1,yb,yt},{x:L/2,zs:1,yb,yt}];g.add(meshOf(loft(P,st,W),bodyMat(locoTex(t),.12,t,"L")));
