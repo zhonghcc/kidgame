@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>纸上铁路 · 童趣学园</title>
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff7e8;--ink:#3a2e26;--muted:#8a7b6e;--line:#f0dfc2;--card:#fff;--orange:#ff8a3d;--round:"Yuanti SC","YouYuan","Hiragino Maru Gothic ProN","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:var(--round);color:var(--ink);background-color:var(--bg);background-image:radial-gradient(rgba(255,170,90,.14) 1.6px,transparent 2.2px);background-size:30px 30px;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;display:block;touch-action:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.btn{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:6px 12px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.btn.on{background:#ffe9c2;border-color:#ffc979;color:#8a4b00}
+.btn:disabled{opacity:.4;cursor:default}
+.top{position:fixed;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:rgba(255,250,240,.94);border-bottom:2px solid var(--line);backdrop-filter:blur(8px)}
+.back{width:34px;height:34px;flex:none;display:grid;place-items:center;border:2px solid var(--line);border-radius:11px;background:#fff;font-size:22px;line-height:1}
+.brand b{font-size:16px;letter-spacing:.06em}
+.brand span{display:block;font-size:10px;color:var(--muted);margin-top:1px}
+.prog{margin-left:auto;font-size:13px;font-weight:800;white-space:nowrap}
+.prog b{color:var(--orange);font-size:18px}
+.tools{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.dock{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:8px 12px 10px;background:rgba(255,250,240,.95);border-top:2px solid var(--line);backdrop-filter:blur(8px)}
+.dock-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 10px;border:2px solid var(--line);border-radius:999px;background:#fff;font-size:11px;font-weight:800;white-space:nowrap}
+.chip i{width:12px;height:12px;border-radius:50%;display:block}
+.chip.sel{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.chip em{font-style:normal;color:var(--muted);font-weight:600}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:600}
+.legend{position:fixed;z-index:8;left:12px;bottom:172px;pointer-events:none;display:flex;gap:9px;align-items:center;padding:6px 11px;background:rgba(255,255,255,.85);border:2px solid var(--line);border-radius:14px;font-size:11px;font-weight:700}
+.legend svg{width:12px;height:12px;display:inline-block;margin-right:3px;vertical-align:-2px}
+.tip{position:fixed;z-index:9;left:50%;top:92px;transform:translateX(-50%);max-width:min(540px,90vw);padding:9px 17px;border:2px solid #ffcf80;border-radius:999px;background:#fff6dc;font-size:13px;font-weight:800;text-align:center;box-shadow:0 4px 0 #f6e0b4;pointer-events:none;transition:opacity .35s}
+.tip.hide{opacity:0}
+.toast{position:fixed;z-index:20;left:50%;top:140px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(58,46,38,.88);color:#fff;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.toast.on{opacity:1}
+.overlay{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:16px;background:rgba(58,46,38,.42);backdrop-filter:blur(5px)}
+.overlay.hidden{display:none}
+.box{width:min(660px,100%);max-height:88vh;overflow:auto;background:#fff;border:3px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 0 rgba(240,223,194,.8)}
+.box h2{margin:0 0 4px;font-size:21px}
+.box .sub{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.7}
+.box h3{margin:16px 0 6px;font-size:14px}
+.box p{font-size:12.5px;line-height:1.85;margin:6px 0}
+.box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lv{text-align:left;border:2px solid var(--line);border-radius:14px;background:#fffaf0;padding:11px;font-size:12px}
+.lv:hover{border-color:var(--orange)}
+.lv.cur{border-color:var(--orange);background:#fff0d6}
+.lv b{display:block;font-size:14px;margin-bottom:3px}
+.lv span{color:var(--muted);font-size:11px;line-height:1.6}
+.lv .st{color:#ef9b1f;letter-spacing:2px}
+.cars{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.car{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fffaf0;font-size:12px}
+.car.locked{opacity:.45}
+.car b{display:block;font-size:13px}
+.car span{color:var(--muted);font-size:11px}
+.stars{font-size:34px;color:#ef9b1f;letter-spacing:8px;text-align:center;margin:10px 0}
+.note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+#selftest-out{position:fixed;z-index:99;left:0;bottom:0;max-height:40vh;overflow:auto;background:#fff;font:11px monospace;padding:8px;margin:0;white-space:pre-wrap}
+@media(max-width:680px){
+  .top{padding:7px 9px;gap:7px}.brand b{font-size:14px}.prog{font-size:12px}.prog b{font-size:16px}
+  .btn{padding:5px 9px;font-size:11px}
+  .tip{top:118px;font-size:11.5px;padding:7px 12px;max-width:94vw}
+  .toast{top:160px}
+  .legend{left:9px;bottom:170px;font-size:10px;padding:5px 8px;gap:6px}
+  .dock-row{flex-direction:column;align-items:stretch;gap:6px}
+  .chips{width:100%}
+  .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+  .acts .btn{min-width:0;text-align:center;padding:6px 2px;font-size:10.5px}
+  .hint{font-size:10.5px;line-height:1.5}
+  .lv-grid{grid-template-columns:repeat(2,1fr)}
+  .cars{grid-template-columns:1fr}
+  .box{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<header class="top">
+  <a class="back" href="../" aria-label="返回全部游戏">‹</a>
+  <div class="brand"><b>纸上铁路</b><span id="lv-name">京张铁路 · 西直门</span></div>
+  <div class="prog"><b id="score">0</b> / <span id="target">6</span> 位乘客</div>
+  <div class="tools">
+    <button class="btn" id="b-levels">关卡</button>
+    <button class="btn" id="b-help">玩法</button>
+    <button class="btn" id="b-garage">车库</button>
+    <button class="btn" id="b-mode">旅行</button>
+    <button class="btn" id="b-sound">声音 开</button>
+    <button class="btn" id="b-slow">慢速</button>
+    <button class="btn" id="b-style">折线</button>
+    <button class="btn" id="b-zoomin" title="放大地图">＋</button>
+    <button class="btn" id="b-zoomout" title="缩小地图">－</button>
+    <button class="btn" id="b-viewreset" title="看整张地图">全图</button>
+    <button class="btn" id="b-pause">暂停</button>
+  </div>
+</header>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<div class="legend" id="legend">
+  <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="#e2603f" stroke-width="2"/></svg>圆形站</span>
+  <span><svg viewBox="0 0 12 12"><path d="M6 1.4 11 10.6H1Z" fill="none" stroke="#3d7ed6" stroke-width="2" stroke-linejoin="round"/></svg>三角站</span>
+  <span><svg viewBox="0 0 12 12"><rect x="1.4" y="1.4" width="9.2" height="9.2" fill="none" stroke="#2fa46f" stroke-width="2"/></svg>方形站</span>
+  <span>空心站牌 · 实心客人</span>
+</div>
+
+<footer class="dock">
+  <div class="dock-row">
+    <div class="chips" id="chips"></div>
+    <div class="acts">
+      <button class="btn" id="b-train">＋ 列车</button>
+      <button class="btn" id="b-move">挪车</button>
+      <button class="btn" id="b-del">删线</button>
+      <button class="btn" id="b-restart">重来</button>
+    </div>
+  </div>
+  <div class="hint" id="hint">按住一个车站，拖到另一个车站，就能连成一条线</div>
+</footer>
+
+<div class="overlay hidden" id="overlay"><div class="box" id="box"></div></div>
+<pre id="selftest-out" hidden></pre>
+
+<script>
+'use strict';
+/* 纸上铁路 · 第一版原型：单文件、无外部依赖、纯前端 */
+var HEADLESS=/[?&]selftest/.test(location.search);
+var DEMO=/[?&]demo/.test(location.search);
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+var $=function(id){return document.getElementById(id)};
+
+/* ---------- 数据：北京枢纽与三条铁路通道的真实站名 ---------- */
+/* 京张老线：中国国家铁路集团《京张铁路车站站匾趣谈》，1909 年通车时正线 13 座车站 */
+/* 大同、乌兰察布：京包通道，按环渤海铁路示意图补在张家口以西，供末关全图使用 */
+/* 北京四座大站与线路分工：北京市重点站区管委会、人民铁道网《北京五环内，到底有多少座火车站》 */
+/* 北京南—烟台：G1083 经京沪高铁、胶济客专、青荣城际，G1087 经济南东、潍烟高铁，站名按 12306 时刻表 */
+/* 北京—北戴河—葫芦岛—大连：京哈、秦沈、哈大通道，站名据中国铁路沈阳局集团列车公告（光明网转载） */
+/* 西直门站 1988 年更名北京北站，是同一座站：老线关用旧名，枢纽关用现名，不同关出现，不并列成两站 */
+var SHAPES=['circle','triangle','square'];
+var SHAPE_COLOR={circle:'#e2603f',triangle:'#3d7ed6',square:'#2fa46f'};
+var SHAPE_NAME={circle:'圆形',triangle:'三角',square:'方形'};
+var LINE_COLORS=['#e2603f','#3d7ed6','#2fa46f','#8a6bd1','#e9a23b'];
+var CAP=6,CAR_CAP=3,CARS_PER_TRAIN=2,TRAIN_CAP=CAR_CAP*CARS_PER_TRAIN;
+var SPEED_N=.2; /* 每秒走过的画布对角线比例：长段与短段速度一致 */
+var DWELL_BASE=.6,PER_OUT=.28,PER_IN=.32; /* 到站停稳、逐位下车、逐位上车，人越多停得越久 */
+var CAR_GAP=38; /* 车头与两节车厢的间距，端点折返时用它算换端位置 */
+var BRAKE_DIST=110,ACCEL_TIME=.9,MIN_SPEED=.06; /* 靠站提前减速、出站渐进加速 */
+var STATIONS=[
+ /* 京张老线，向西北；大同、乌兰察布接在京包通道上 */
+ {id:'xzm', name:'西直门', shape:'circle',   x:.28,y:.48},
+ {id:'qh',  name:'清河',   shape:'triangle', x:.25,y:.42},
+ {id:'sh',  name:'沙河',   shape:'circle',   x:.22,y:.37},
+ {id:'nk',  name:'南口',   shape:'square',   x:.19,y:.31},
+ {id:'qlq', name:'青龙桥', shape:'triangle', x:.16,y:.24},
+ {id:'kz',  name:'康庄',   shape:'square',   x:.12,y:.26},
+ {id:'hl',  name:'怀来',   shape:'circle',   x:.09,y:.19},
+ {id:'zjk', name:'张家口', shape:'triangle', x:.11,y:.15},
+ {id:'dt',  name:'大同',   shape:'square',   x:.01,y:.34},
+ {id:'wlcb',name:'乌兰察布',shape:'circle',   x:.02,y:.04},
+ /* 北京四座大站：只在枢纽小地图出现，大地图缩为北京站 */
+ {id:'bjb', name:'北京北', shape:'square',   x:.20,y:.34},
+ {id:'bjz', name:'北京站', shape:'circle',   x:.30,y:.43},
+ {id:'bjx', name:'北京西', shape:'triangle', x:.20,y:.58},
+ {id:'bjn', name:'北京南', shape:'square',   x:.36,y:.58},
+ /* 北京南—烟台：京沪高铁、胶济客专、青荣城际 */
+ {id:'lf',  name:'廊坊',   shape:'triangle', x:.44,y:.62},
+ {id:'tjn', name:'天津南', shape:'circle',   x:.50,y:.65},
+ {id:'czx', name:'沧州西', shape:'square',   x:.56,y:.68},
+ {id:'dzd', name:'德州东', shape:'triangle', x:.62,y:.71},
+ {id:'jn',  name:'济南',   shape:'circle',   x:.68,y:.74},
+ {id:'zb',  name:'淄博',   shape:'square',   x:.73,y:.77},
+ {id:'wf',  name:'潍坊',   shape:'triangle', x:.78,y:.80},
+ {id:'ly',  name:'莱阳',   shape:'circle',   x:.83,y:.83},
+ {id:'hyb', name:'海阳北', shape:'square',   x:.88,y:.86},
+ {id:'yt',  name:'烟台',   shape:'triangle', x:.93,y:.89},
+ /* 潍烟高铁段 */
+ {id:'cy',  name:'昌邑',   shape:'square',   x:.80,y:.71},
+ {id:'lz',  name:'莱州',   shape:'circle',   x:.85,y:.74},
+ {id:'zy',  name:'招远',   shape:'triangle', x:.89,y:.77},
+ {id:'lks', name:'龙口市', shape:'square',   x:.92,y:.80},
+ {id:'pl',  name:'蓬莱',   shape:'circle',   x:.95,y:.83},
+ {id:'ytx', name:'烟台西', shape:'triangle', x:.96,y:.86},
+ /* 北京—北戴河—葫芦岛—大连：京哈、秦沈、哈大通道 */
+ {id:'ts',  name:'唐山',   shape:'square',   x:.47,y:.40},
+ {id:'bdh', name:'北戴河', shape:'circle',   x:.56,y:.33},
+ {id:'qhd', name:'秦皇岛', shape:'triangle', x:.62,y:.29},
+ {id:'shg', name:'山海关', shape:'square',   x:.62,y:.28},
+ {id:'szb', name:'绥中北', shape:'circle',   x:.67,y:.26},
+ {id:'hldb',name:'葫芦岛北',shape:'triangle',x:.72,y:.23},
+ {id:'jzn', name:'锦州南', shape:'square',   x:.77,y:.20},
+ {id:'pj',  name:'盘锦',   shape:'circle',   x:.82,y:.17},
+ {id:'ykd', name:'营口东', shape:'triangle', x:.87,y:.14},
+ {id:'byq', name:'鲅鱼圈', shape:'square',   x:.91,y:.12},
+ {id:'wfdx',name:'瓦房店西',shape:'circle',  x:.94,y:.10},
+ {id:'dlb', name:'大连北', shape:'triangle', x:.97,y:.08}
+];
+var SID={};STATIONS.forEach(function(s){SID[s.id]=s});
+var LEVELS=[
+ {id:1,name:'西直门',line:'京张铁路',stations:['xzm','qh','sh'],shapes:2,lines:1,trains:1,spawnEvery:0,target:6,supplies:[],maxStations:3,rule:'tutorial',starCrowd:20,starLines:1,ruleText:'按住一个车站，拖到另一个车站，把铁路连起来'},
+ {id:2,name:'南口',line:'京张铁路',stations:['xzm','qh','sh','nk'],shapes:3,lines:2,trains:2,spawnEvery:6.0,target:20,supplies:[{at:10,give:'train'},{at:20,give:'line'}],maxStations:4,rule:'basic',starCrowd:20,starLines:2,ruleText:'多了方形站：方形客人要去方站，可以画两条线'},
+ {id:3,name:'青龙桥',line:'京张铁路',stations:['xzm','qh','sh','nk','qlq'],shapes:3,lines:2,trains:2,spawnEvery:5.5,target:25,supplies:[{at:10,give:'train'},{at:20,give:'line'}],maxStations:4,rule:'transfer',starCrowd:16,starLines:2,ruleText:'青龙桥的人字折返线：本线到不了时，客人先坐到共站再换车',mapScale:1.18},
+ {id:4,name:'康庄',line:'京张铁路',stations:['xzm','qh','sh','nk','qlq','kz'],shapes:3,lines:3,trains:2,spawnEvery:5.2,target:30,supplies:[{at:10,give:'train'},{at:20,give:'line'}],maxStations:4,rule:'assign',starCrowd:12,starLines:2,ruleText:'线比车多：点底部一条线，再按「挪车」把列车调到最忙的那条',mapScale:1.18},
+ {id:5,name:'天津南',line:'北京南—烟台',stations:['bjn','lf','tjn','czx','dzd'],shapes:3,lines:3,trains:3,spawnEvery:5.0,target:32,supplies:[],maxStations:4,rule:'river',starCrowd:10,starLines:3,ruleText:'跨河的桥只有一座：所有过河的线都得从桥上走',mapScale:1.18},
+ {id:6,name:'济南',line:'北京南—烟台',stations:['bjn','lf','tjn','czx','dzd','jn','zb'],shapes:3,lines:3,trains:3,spawnEvery:4.8,target:36,supplies:[],maxStations:5,rule:'junction',starCrowd:9,starLines:3,ruleText:'终点枢纽会车：同一段上两列车挨太近，后车要等红灯',mapScale:1.18},
+ {id:7,name:'烟台',line:'北京南—烟台',stations:['bjn','tjn','dzd','jn','wf','ly','pl','yt'],shapes:3,lines:4,trains:4,spawnEvery:4.5,target:40,supplies:[{at:18,give:'train'}],maxStations:5,rule:'transfer',starCrowd:8,starLines:3,ruleText:'去烟台的路很长：多画几条线并共用车站，远处来的客人先坐一段再换直达车',mapScale:1.18},
+ {id:8,name:'北戴河',line:'北京—北戴河',stations:['bjz','bjx','bjb','ts','bdh','qhd'],shapes:3,lines:4,trains:4,spawnEvery:4.3,target:44,supplies:[{at:18,give:'line'}],maxStations:5,rule:'basic',starCrowd:8,starLines:3,ruleText:'北京有四座大站：先认清哪条线从哪座站出发，再往海边铺',mapScale:1.18},
+ {id:9,name:'环渤海',line:'环渤海全图',stations:['wlcb','dt','zjk','bjz','tjn','jn','yt','ts','bdh','hldb','dlb'],shapes:3,lines:4,trains:5,spawnEvery:4.0,target:50,supplies:[],maxStations:5,rule:'junction',starCrowd:7,starLines:4,
+  noRiver:true,mapScale:1.5,
+  autoGroups:[['wlcb','dt','zjk','bjz'],['bjz','tjn','jn','yt'],['bjz','ts','bdh','hldb','dlb']],
+  ruleText:'环渤海全图：北京只留一座站，三条线往大同、烟台、大连铺；拖动画面找站'}
+];
+/* 车号沿用「小小火车迷」图鉴里的六组真实车号 */
+var TRAINS=[
+ {model:'DF4C 4458',nick:'星光·燕赵号',kind:'内燃机车'},
+ {model:'CR400BF 3090',nick:'金凤凰',kind:'复兴号动车组'},
+ {model:'CRH380AL 2543',nick:'长耗子',kind:'和谐号动车组'},
+ {model:'CRH380BG 5768',nick:'高寒兔子',kind:'高寒动车组'},
+ {model:'CRH380BG 5007',nick:'高寒兔子',kind:'高寒动车组'},
+ {model:'CRH6F 0231',nick:'京通号',kind:'市域动车组'}
+];
+
+/* ---------- 存档 ---------- */
+var SAVE_KEY='minirail-save-v1';
+var save={unlocked:1,stars:{},cars:[],mode:'travel',sound:true,lineStyle:'angle'};
+try{var raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(raw&&typeof raw==='object'){
+ save.unlocked=Math.max(1,Math.min(LEVELS.length,raw.unlocked||1));save.stars=raw.stars||{};save.cars=raw.cars||[];
+ save.mode=raw.mode==='challenge'?'challenge':'travel';save.sound=raw.sound!==false;
+ save.lineStyle=raw.lineStyle==='curve'?'curve':'angle';
+}}catch(e){}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
+
+/* ---------- 声音 ---------- */
+var actx=null;
+function initAudio(){if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+ if(actx&&actx.state==='suspended'){try{actx.resume()}catch(e){}}}
+function beep(freq,dur,type,vol){if(!save.sound||!actx||HEADLESS)return;
+ try{var o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=freq;
+ g.gain.setValueAtTime(vol||.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+dur);
+ o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur)}catch(e){}}
+function sfx(kind){
+ if(kind==='line')beep(540,.09,'triangle',.05);
+ else if(kind==='arrive')beep(320,.07,'sine',.035);
+ else if(kind==='board')beep(520,.06,'sine',.03);
+ else if(kind==='deliver'){beep(720,.08,'sine',.05);setTimeout(function(){beep(940,.09,'sine',.045)},70)}
+ else if(kind==='crowd')beep(190,.18,'sawtooth',.03);
+ else if(kind==='win'){beep(660,.12,'triangle',.06);setTimeout(function(){beep(880,.16,'triangle',.06)},130)}
+}
+
+/* ---------- 状态 ---------- */
+var view={l:30,r:600,t:120,b:500,w:640,h:620,bx0:0,bx1:1,by0:0,by1:1,unit:800};
+var cam={x:0,y:0,k:1},CAM_MIN=.55,CAM_MAX=2.6,pointers={},pinch=null;
+var game={lines:[],headless:HEADLESS,lineSeq:0};
+function newGame(lv){
+ game={lvId:lv.id,lv:lv,stations:{},lines:[],pool:lv.trains,lineQuota:lv.lines,
+  delivered:0,elapsed:0,spawnT:0,idleT:0,crowdSec:0,suppliesDone:[],selected:0,lineSeq:0,
+  paused:false,slow:false,drag:null,tutorialStep:0,tutorialDone:lv.rule!=='tutorial',tutorialHold:0,
+  result:null,failed:false,events:{moved:false,boarded:false},headless:HEADLESS,hudT:0};
+ cam={x:0,y:0,k:1};pointers={};pinch=null;
+ lv.stations.forEach(function(sid){game.stations[sid]={id:sid,name:SID[sid].name,shape:SID[sid].shape,waiting:[],crowd:0}});
+ if(lv.rule==='tutorial'){var from=lv.stations[1];for(var i=0;i<lv.target;i++)game.stations[from].waiting.push({shape:'circle',born:0})}
+ resize();hud();showTip(tipText());closeOverlay();
+}
+function loadLevel(id){var lv=null;LEVELS.forEach(function(l){if(l.id===id)lv=l});if(lv)newGame(lv)}
+
+/* ---------- 坐标与路径 ---------- */
+function resize(){
+ var w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+ cv.style.width=w+'px';cv.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+ var padX=Math.max(26,Math.min(w*.07,70)),top=Math.min(170,Math.max(120,h*.19)),bot=Math.min(150,Math.max(110,h*.17));
+ view={l:padX,r:w-padX,t:top,b:Math.max(top+180,h-bot),w:w,h:h};
+ view.cx=(view.l+view.r)/2;view.cy=(view.t+view.b)/2;
+ view.mapScale=(game.lv&&game.lv.mapScale)||1;
+ /* 前两关照旧，第三关起收窄四周留白，把站点彼此铺得更开 */
+ view.spreadPad=(game.lv&&game.lv.mapScale>1)?1:0;
+ /* 地图放大后车速按平方根补偿，跑一趟不至于变得太慢 */
+ view.unit=Math.hypot(view.r-view.l,view.b-view.t)*Math.sqrt(view.mapScale);
+ if(game.lv){
+  var ids=game.lv.stations,xs=ids.map(function(id){return SID[id].x}),ys=ids.map(function(id){return SID[id].y});
+  view.bx0=Math.min.apply(null,xs);view.bx1=Math.max.apply(null,xs);
+  view.by0=Math.min.apply(null,ys);view.by1=Math.max.apply(null,ys);
+ }
+ if(game.lines)game.lines.forEach(buildLine);
+}
+function mapPt(nx,ny){
+ var fx=(nx-view.bx0)/Math.max(.001,view.bx1-view.bx0),fy=(ny-view.by0)/Math.max(.001,view.by1-view.by0);
+ var px=view.spreadPad?0.05:0.10,sx=view.spreadPad?0.90:0.80;
+ var bx=view.l+(view.r-view.l)*(px+sx*fx),
+     by=view.t+(view.b-view.t)*(0.12+0.76*fy);
+ var k=view.mapScale||1; /* 大地图铺得比画布大，靠平移缩放浏览 */
+ return{x:view.cx+(bx-view.cx)*k,y:view.cy+(by-view.cy)*k};
+}
+/* 相机只影响观察，线路、列车和站点数据始终是基准坐标 */
+function unproject(p){
+ return{x:(p.x-view.w/2-cam.x)/cam.k+view.w/2,
+        y:(p.y-view.h/2-cam.y)/cam.k+view.h/2};
+}
+function clampCam(){
+ var kx=view.w*.8*(cam.k+(view.mapScale||1)-1),ky=view.h*.8*(cam.k+(view.mapScale||1)-1);
+ cam.x=Math.max(-kx,Math.min(kx,cam.x));cam.y=Math.max(-ky,Math.min(ky,cam.y));
+}
+function zoomTo(k,sx,sy){
+ k=Math.max(CAM_MIN,Math.min(CAM_MAX,k));
+ var ox=sx-view.w/2,oy=sy-view.h/2;
+ cam.x=ox-(ox-cam.x)*k/cam.k;cam.y=oy-(oy-cam.y)*k/cam.k;cam.k=k;clampCam();
+}
+function fitView(){cam.k=Math.max(CAM_MIN,Math.min(1,1/(view.mapScale||1)));cam.x=0;cam.y=0}
+function pos(id){var s=SID[id];return mapPt(s.x,s.y)}
+/* 桥跟着当关站点的高度落在河的中段，跨河的线不用再绕到画布最上边 */
+function riverMidY(){return view.by0+(view.by1-view.by0)*0.52}
+function riverX(){return mapPt(view.bx0+(view.bx1-view.bx0)*.62,riverMidY()).x}
+function bridgeP(){return mapPt(view.bx0+(view.bx1-view.bx0)*.62,riverMidY())}
+function hasRiver(){return !game.lv.noRiver&&(game.lv.rule==='river'||game.lv.rule==='junction')}
+function mid45(a,b){var dx=b.x-a.x,dy=b.y-a.y,ax=Math.abs(dx),ay=Math.abs(dy);
+ if(ax>ay)return{x:b.x-Math.sign(dx)*ay,y:a.y};
+ if(ay>ax)return{x:a.x,y:b.y-Math.sign(dy)*ax};return null}
+/* 曲线铺线：把途经点串成三次贝塞尔采样。控制点由前后点决定，站点处两段切线同向，转角自然接圆 */
+function curveSeg(pts,prev,next,k){
+ var SAMPLES=20,out=[pts[0]];
+ var ext=[prev||pts[0]].concat(pts).concat([next||pts[pts.length-1]]);
+ for(var j=0;j<pts.length-1;j++){
+  var p0=ext[j],p1=ext[j+1],p2=ext[j+2],p3=ext[j+3];
+  var c1={x:p1.x+(p2.x-p0.x)*k,y:p1.y+(p2.y-p0.y)*k},
+      c2={x:p2.x-(p3.x-p1.x)*k,y:p2.y-(p3.y-p1.y)*k};
+  for(var q=1;q<=SAMPLES;q++){
+   var t=q/SAMPLES,u=1-t;
+   out.push({x:u*u*u*p1.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*p2.x,
+             y:u*u*u*p1.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*p2.y});
+  }
+ }
+ return out;
+}
+/* 切换线型：先记下每列车在整条路径上的弧长比例，切完按新路径重新落位，车不会跳回起点 */
+function switchLineStyle(){
+ var marks=[];
+ game.lines.forEach(function(line){
+  line.trains.forEach(function(tr){
+   var base=0;
+   for(var i=0;i<tr.seg;i++)base+=(line.segLens[i]||0);
+   var d=base+(tr.dir>0?tr.t:1-tr.t)*(line.segLens[tr.seg]||1);
+   marks.push({tr:tr,ratio:line.pathLen?d/line.pathLen:0});
+  });
+ });
+ save.lineStyle=save.lineStyle==='curve'?'angle':'curve';persist();syncButtons();
+ game.lines.forEach(buildLine);
+ marks.forEach(function(m){
+  var line=null;
+  game.lines.forEach(function(l){if(l.trains.indexOf(m.tr)>=0)line=l});
+  if(!line||!line.pathLen)return;
+  var d=m.ratio*line.pathLen,acc=0,seg=0;
+  for(seg=0;seg<line.segLens.length;seg++){
+   if(acc+line.segLens[seg]>=d||seg===line.segLens.length-1)break;
+   acc+=line.segLens[seg];
+  }
+  var u=Math.max(0,Math.min(1,(d-acc)/(line.segLens[seg]||1)));
+  m.tr.seg=seg;m.tr.t=m.tr.dir>0?u:1-u;
+ });
+ toast(save.lineStyle==='curve'?'曲线铺线：转角接成圆滑的弧':'折线铺线：只走直线和 45 度角');
+}
+function buildLine(line){
+ line.segPts=[];line.segLens=[];
+ for(var i=0;i<line.ids.length-1;i++){
+  var a=pos(line.ids[i]),b=pos(line.ids[i+1]),way=[a];
+  if(hasRiver()&&(a.x-riverX())*(b.x-riverX())<0)way.push(bridgeP());
+  way.push(b);
+  var seg;
+  if(save.lineStyle==='curve'){
+   var prev=i>0?pos(line.ids[i-1]):null,next=i+2<line.ids.length?pos(line.ids[i+2]):null;
+   seg=curveSeg(way,prev,next,1/5);
+  }else{
+   seg=[a];
+   for(var j=0;j<way.length-1;j++){
+    var m=mid45(way[j],way[j+1]);
+    if(m)seg.push(m);
+    seg.push(way[j+1]);
+   }
+  }
+  var segLen=0;
+  for(var k=0;k<seg.length-1;k++)segLen+=Math.hypot(seg[k+1].x-seg[k].x,seg[k+1].y-seg[k].y);
+  line.segPts.push(seg);line.segLens.push(Math.max(1,segLen));
+ }
+ /* 串成一条连续折线，供车头与各节车厢按弧长分别取位 */
+ var path=[],cum=[0];
+ for(var si=0;si<line.segPts.length;si++){
+  var sg=line.segPts[si];
+  for(var j=(si===0?0:1);j<sg.length;j++){
+   var p=sg[j];
+   if(path.length){var pv=path[path.length-1];cum.push(cum[cum.length-1]+Math.hypot(p.x-pv.x,p.y-pv.y))}
+   path.push(p);
+  }
+ }
+ line.path=path;line.cum=cum;line.pathLen=cum[cum.length-1]||1;
+ var maxSeg=Math.max(0,line.ids.length-2);
+ line.trains.forEach(function(tr){if(tr.seg>maxSeg){tr.seg=maxSeg;tr.t=0}});
+}
+function pointAt(line,d){
+ var path=line.path,cum=line.cum,n=path?path.length:0;
+ if(n<2)return{x:0,y:0,angle:0};
+ if(d<0){var a0=Math.atan2(path[1].y-path[0].y,path[1].x-path[0].x);
+  return{x:path[0].x+Math.cos(a0)*d,y:path[0].y+Math.sin(a0)*d,angle:a0}}
+ if(d>line.pathLen){var e=Math.atan2(path[n-1].y-path[n-2].y,path[n-1].x-path[n-2].x),ex=d-line.pathLen;
+  return{x:path[n-1].x+Math.cos(e)*ex,y:path[n-1].y+Math.sin(e)*ex,angle:e}}
+ var i;
+ for(i=1;i<cum.length;i++)if(cum[i]>=d)break;
+ i=Math.min(i,cum.length-1);
+ var a=path[i-1],b=path[i],len=(cum[i]-cum[i-1])||1,f=(d-cum[i-1])/len;
+ return{x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,angle:Math.atan2(b.y-a.y,b.x-a.x)};
+}
+
+/* ---------- 线路操作 ---------- */
+function createLine(sid){
+ if(game.lines.length>=game.lineQuota){toast('线路用完了，先删一条或等补给');return null}
+ game.lineSeq++;
+ var line={id:game.lineSeq,colorIdx:(game.lineSeq-1)%LINE_COLORS.length,ids:[sid],segPts:[],trains:[]};
+ game.lines.push(line);game.selected=game.lines.length-1;
+ return line;
+}
+function addTrain(line){
+ if(!line||game.pool<=0){return false}
+ game.pool--;
+ line.trains.push({seg:0,t:0,dir:1,v:0,pass:[],wait:0,dwell:0,dwellT:0,dwellPhase:'',dwellOut:[],dwellIn:null,dwellSid:null});
+ return true;
+}
+function removeLine(line){
+ if(!line)return;
+ game.pool+=line.trains.length;
+ game.lines=game.lines.filter(function(l){return l!==line});
+ if(game.selected>=game.lines.length)game.selected=Math.max(0,game.lines.length-1);
+ hud();
+}
+function startDrag(sid){
+ if(game.paused||game.result||game.failed)return;
+ var line=game.lines.filter(function(l){return l.ids[l.ids.length-1]===sid})[0]
+   ||game.lines.filter(function(l){return l.ids[0]===sid})[0];
+ if(line&&line.ids[0]===sid&&line.ids.length>1){
+  line.ids.reverse();
+  line.trains.forEach(function(tr){tr.seg=0;tr.t=0;tr.dir=1});
+ }
+ if(!line)line=createLine(sid);
+ if(!line)return;
+ buildLine(line);
+ game.drag={line:line,anchor:sid,cur:null};
+}
+function finishDrag(sid){
+ var d=game.drag;if(!d)return;game.drag=null;
+ var line=d.line,ids=line.ids;
+ if(!sid||sid===ids[ids.length-1]){
+  if(ids.length<2)removeLine(line);
+  return;
+ }
+ if(ids.length>=2&&sid===ids[ids.length-2]){
+  ids.pop();buildLine(line);sfx('line');hud();return;
+ }
+ if(ids.indexOf(sid)>=0){toast('这条线已经到过这个站了');return}
+ if(ids.length>=game.lv.maxStations){toast('一条线最多连 '+game.lv.maxStations+' 个站，另画一条吧');return}
+ var firstLink=ids.length<2;
+ ids.push(sid);buildLine(line);
+ if(!line.trains.length)addTrain(line);
+ sfx('line');hud();
+ if(firstLink&&game.pool>0)toast('还有 '+game.pool+' 列空闲车，点「＋ 列车」放上线');
+}
+function hitStation(p){
+ var q=unproject(p),best=null,bd=Math.pow(32/cam.k,2);
+ game.lv.stations.forEach(function(id){
+  var u=pos(id),d=(u.x-q.x)*(u.x-q.x)+(u.y-q.y)*(u.y-q.y);
+  if(d<bd){bd=d;best=id}
+ });
+ return best;
+}
+function evtPt(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+
+/* ---------- 模拟 ---------- */
+function lineShapes(line){var s={};line.ids.forEach(function(id){s[game.stations[id].shape]=1});return s}
+function globalShapes(){var s={};game.lines.forEach(function(l){l.ids.forEach(function(id){s[game.stations[id].shape]=1})});return s}
+/* 这一站有没有别的线能直达目标形状：有就是换乘站 */
+function canTransferAt(line,sid,shape){
+ for(var i=0;i<game.lines.length;i++){
+  var l2=game.lines[i];
+  if(l2===line||l2.ids.length<2||!l2.trains.length)continue;
+  if(l2.ids.indexOf(sid)>=0&&lineShapes(l2)[shape])return true;
+ }
+ return false;
+}
+/* 上车两层：本线直达最优先；本线到不了、但沿途有共站能换到目标形状时，先坐到那个站。
+   已经站在换乘站的客人不上这趟绕路车，留给能直达的那条线，免得刚下车又被拉回去。 */
+function lineCanReach(line,p,atSid){
+ if(lineShapes(line)[p.shape])return 'direct';
+ if(!atSid||canTransferAt(line,atSid,p.shape))return false;
+ for(var i=0;i<line.ids.length;i++){
+  var sid=line.ids[i];
+  if(sid!==atSid&&canTransferAt(line,sid,p.shape))return 'transfer';
+ }
+ return false;
+}
+/* ---------- 停站：先停稳，再一位位下车，最后一位位上车 ---------- */
+function endDwell(tr){
+ tr.dwell=0;tr.dwellT=0;tr.dwellPhase='';tr.dwellOut=[];tr.dwellIn=null;tr.dwellSid=null;
+}
+function boardQueue(line,tr){
+ var st=game.stations[tr.dwellSid],q=[],room=TRAIN_CAP-tr.pass.length;
+ if(!st||room<=0)return q;
+ for(var i=0;i<st.waiting.length&&q.length<room;i++){
+  var p=st.waiting[i],kind=lineCanReach(line,p,tr.dwellSid);
+  if(kind)q.push({p:p,kind:kind});
+ }
+ return q;
+}
+function beginDwell(line,tr,sid){
+ var st=game.stations[sid],out=[];
+ tr.pass.forEach(function(p){
+  if(p.shape===st.shape)out.push({p:p,kind:'deliver'});
+  else if(p.via&&p.from!==sid&&canTransferAt(line,sid,p.shape))
+   out.push({p:p,kind:'transfer'}); /* 坐到共站换车，下车但不算送达 */
+ });
+ /* 要下车的乘客先留在座位上，逐位下车时才从车厢移除，看得见一个一个走 */
+ tr.dwellSid=sid;tr.dwellOut=out;tr.dwellIn=null;tr.dwellT=0;tr.dwellPhase='base';tr.dwell=1;
+ sfx('arrive');
+}
+function stepDwell(line,tr,dt){
+ var st=game.stations[tr.dwellSid];
+ if(!st||line.ids.indexOf(tr.dwellSid)<0){endDwell(tr);return} /* 改线或换关时丢弃停站 */
+ tr.dwellT+=dt*(game.slow?.45:1);
+ if(tr.dwellPhase==='base'){
+  if(tr.dwellT<DWELL_BASE)return;
+  tr.dwellT-=DWELL_BASE;tr.dwellPhase='out';
+ }
+ if(tr.dwellPhase==='out'){
+  while(tr.dwellOut.length&&tr.dwellT>=PER_OUT){
+   tr.dwellT-=PER_OUT;
+   var o=tr.dwellOut.shift(),p=o.p,pi=tr.pass.indexOf(p);
+   if(pi>=0)tr.pass.splice(pi,1);
+   if(o.kind==='deliver'){game.delivered++;sfx('deliver');if(!HEADLESS)hud()}
+   else{st.waiting.push(p);delete p.from;delete p.via} /* 回到站台等能直达的那条线 */
+  }
+  if(tr.dwellOut.length)return;
+  tr.dwellPhase='in';tr.dwellIn=boardQueue(line,tr);
+  if(!tr.dwellIn.length){endDwell(tr);return}
+ }
+ if(tr.dwellPhase==='in'){
+  var got=0;
+  while(tr.dwellIn.length&&tr.dwellT>=PER_IN){
+   tr.dwellT-=PER_IN;
+   var q=tr.dwellIn.shift(),p=q.p,i=st.waiting.indexOf(p);
+   if(i<0||tr.pass.length>=TRAIN_CAP)continue;
+   st.waiting.splice(i,1);tr.pass.push(p);
+   p.from=tr.dwellSid;p.via=(q.kind==='transfer');
+   game.events.boarded=true;got++;
+  }
+  if(got)sfx('board');
+  if(!tr.dwellIn.length)endDwell(tr);
+ }
+}
+function depart(line,tr){
+ var turn=false;
+ if(tr.dir>0){
+  if(tr.seg+1>=line.ids.length-1){tr.dir=-1;tr.seg=Math.max(0,line.ids.length-2);turn=true}
+  else tr.seg++;
+ }else{
+  if(tr.seg-1<0){tr.dir=1;tr.seg=0;turn=true}
+  else tr.seg--;
+ }
+ /* 端点折返时车头换到编组另一端，三节留在原位，出站不会整列瞬移 */
+ var segLen=(line.segLens&&line.segLens[tr.seg])||1;
+ tr.t=turn?Math.min(.92,2*CAR_GAP/segLen):0;tr.v=0;
+}
+function spawnPassenger(idleOnly){
+ var all=globalShapes(),from=game.lv.stations.filter(function(id){
+  var linked=game.lines.some(function(l){return l.ids.indexOf(id)>=0});
+  return game.stations[id].waiting.length<CAP&&(idleOnly?!linked:linked);
+ });
+ if(!from.length)return;
+ var sid=from[Math.floor(Math.random()*from.length)],own=game.stations[sid].shape,local={};
+ var fallback=SHAPES.slice(0,game.lv.shapes||3);
+ game.lines.forEach(function(l){if(l.ids.indexOf(sid)>=0)l.ids.forEach(function(id){local[game.stations[id].shape]=1})});
+ var pool=Object.keys(local);
+ if(!idleOnly&&Math.random()<.2)pool=Object.keys(all);
+ if(!pool.length)pool=Object.keys(all);
+ var choices=pool.filter(function(s){return s!==own});
+ if(!choices.length)choices=fallback.filter(function(s){return s!==own});
+ if(!choices.length)return;
+ var shape=choices[Math.floor(Math.random()*choices.length)];
+ game.stations[sid].waiting.push({shape:shape,born:game.elapsed});
+}
+function step(dt){
+ if(game.paused||game.result||game.failed)return;
+ game.elapsed+=dt;
+ var lv=game.lv;
+ /* 引导四步 */
+ if(lv.rule==='tutorial'&&!game.tutorialDone){
+  if(game.tutorialHold>0)game.tutorialHold-=dt;
+  else{
+   var st=game.tutorialStep;
+   if(st===0&&game.lines.some(function(l){return l.ids.length>=2}))st=1;
+   else if(st===1&&game.events.moved)st=2;
+   else if(st===2&&game.events.boarded)st=3;
+   else if(st===3&&game.delivered>0){st=4;game.tutorialDone=true}
+   if(st!==game.tutorialStep){game.tutorialStep=st;showTip(tipText());sfx('deliver');game.tutorialHold=1.8}
+  }
+ }
+ /* 来客 */
+ if(lv.spawnEvery>0&&game.tutorialDone){
+  var interval=lv.spawnEvery*(save.mode==='challenge'?.85:1);
+  game.spawnT+=dt;
+  if(game.spawnT>=interval){game.spawnT-=interval;spawnPassenger(false)}
+  /* 没连线的站也慢慢来客，给孩子一个去把那条线补上的理由 */
+  game.idleT=(game.idleT||0)+dt;
+  if(game.idleT>=interval*2.8){game.idleT-=interval*2.8;spawnPassenger(true)}
+ }
+ /* 会车避让（枢纽关） */
+ if(lv.rule==='junction'){
+  game.lines.forEach(function(l){
+   for(var i=0;i<l.trains.length;i++)for(var j=i+1;j<l.trains.length;j++){
+    var a=l.trains[i],b=l.trains[j];
+    if(a.dwell>0||b.dwell>0)continue;
+    if(a.seg===b.seg&&Math.abs(a.t-b.t)<.18){b.wait=Math.max(b.wait,.5)}
+   }
+  });
+ }
+ /* 列车 */
+ game.lines.forEach(function(line){
+  if(line.ids.length<2||!line.segPts.length)return;
+  line.trains.forEach(function(tr){
+   if(tr.dwell>0){stepDwell(line,tr,dt);if(tr.dwell>0)return;depart(line,tr);return}
+   if(tr.wait>0){tr.wait-=dt;tr.v=0;return}
+   var segLen=(line.segLens&&line.segLens[tr.seg])||1;
+   var cruise=SPEED_N*view.unit*(game.slow?.45:1);
+   var brake=Math.min(BRAKE_DIST,segLen*.42),remain=(1-tr.t)*segLen;
+   /* 靠站：剩余路程越短目标速度越低；出站：速度按 ACCEL_TIME 渐进爬回巡航 */
+   /* 速度随剩余路程的平方根降，等价于一段匀减速，不会过早掉到最低速平着爬 */
+   var target=cruise*Math.max(MIN_SPEED,Math.sqrt(Math.min(1,remain/brake)));
+   var v=tr.v||0;
+   v=target<v?target:Math.min(target,v+cruise/ACCEL_TIME*dt);
+   tr.v=v;tr.t+=v*dt/segLen;
+   if(tr.t<1)return;
+   tr.t=1;tr.v=0; /* 车头停在站牌中心，不再往回顿一下 */
+   game.events.moved=true;
+   var sid=tr.dir>0?line.ids[tr.seg+1]:line.ids[tr.seg];
+   if(sid)beginDwell(line,tr,sid);else depart(line,tr);
+  });
+ });
+ /* 拥挤 */
+ var crowded=false;
+ game.lv.stations.forEach(function(id){
+  var st=game.stations[id];
+  if(st.waiting.length>CAP){st.crowd+=dt;game.crowdSec+=dt;crowded=true}
+ });
+ if(save.mode==='challenge'&&game.crowdSec>30){fail();return}
+ /* 补给 */
+ lv.supplies.forEach(function(s,i){
+  if(game.suppliesDone.indexOf(i)>=0||game.delivered<s.at)return;
+  game.suppliesDone.push(i);
+  if(save.mode==='challenge'&&!HEADLESS){askSupply(s.give);return}
+  grantSupply(s.give);
+ });
+ /* 结算 */
+ if(game.delivered>=lv.target){win();return}
+ game.hudT+=dt;
+ if(!HEADLESS&&game.hudT>.25){game.hudT=0;hud()}
+ if(crowded&&!game.crowdNotified){game.crowdNotified=true;toast('车站有点挤，加一列车试试');sfx('crowd')}
+ if(!crowded)game.crowdNotified=false;
+}
+function grantSupply(give){
+ if(give==='train'){game.pool++;if(game.lines.length)addTrain(game.lines[game.selected]);toast('补给到啦：多了一列车')}
+ else{game.lineQuota++;toast('补给到啦：可以多画一条线')}
+ sfx('deliver');hud();
+}
+function askSupply(give){
+ game.paused=true;
+ openOverlay('<h2>补给选一个</h2><p class="sub">挑战模式要自己决定，加车还是加线。</p>'+
+  '<div class="row"><button class="btn" id="sup-train">＋ 一列车</button><button class="btn" id="sup-line">＋ 一条线</button></div>');
+ $('sup-train').onclick=function(){closeOverlay();game.paused=false;grantSupply('train')};
+ $('sup-line').onclick=function(){closeOverlay();game.paused=false;grantSupply('line')};
+}
+function starCount(){
+ var n=1,lv=game.lv;
+ if(game.crowdSec<=lv.starCrowd)n++;
+ if(game.lines.length<=lv.starLines)n++;
+ return n;
+}
+function win(){
+ game.result={stars:starCount()};game.paused=true;sfx('win');
+ var n=game.result.stars,old=save.stars[game.lvId]||0;
+ if(n>old)save.stars[game.lvId]=n;
+ if(game.lvId+1>save.unlocked)save.unlocked=Math.min(LEVELS.length,game.lvId+1);
+ var idx=game.lvId-2,unlock=null;
+ if(idx>=0&&idx<TRAINS.length&&save.cars.indexOf(idx)<0){save.cars.push(idx);unlock=TRAINS[idx]}
+ if(game.lvId===LEVELS.length&&save.cars.indexOf(5)<0){save.cars.push(5)}
+ persist();hud();
+ if(HEADLESS)return;
+ var stars='';for(var i=0;i<3;i++)stars+=i<n?'★':'☆';
+ var next=game.lvId<LEVELS.length?'<button class="btn" id="go-next">下一关 ›</button>':'<span class="sub">九关都通了，自由线路下一版开放</span>';
+ openOverlay('<h2>送达啦！</h2><p class="sub">'+game.lv.name+' · 共送达 '+game.delivered+' 位乘客</p>'+
+  '<div class="stars">'+stars+'</div>'+
+  (unlock?'<p>车库解锁：<b>'+unlock.model+'</b> '+unlock.nick+'</p>':'<p>这一关的车型已经收齐了</p>')+
+  '<p class="sub">星星看三件事：送够人数、别让车站挤太久、线路别画太多。</p>'+
+  '<div class="row">'+next+'<button class="btn" id="go-again">再玩一次</button><button class="btn" id="go-levels">选关</button></div>');
+ if($('go-next'))$('go-next').onclick=function(){loadLevel(game.lvId+1)};
+ $('go-again').onclick=function(){loadLevel(game.lvId)};
+ $('go-levels').onclick=showLevels;
+}
+function fail(){
+ game.failed=true;game.paused=true;
+ if(HEADLESS)return;
+ openOverlay('<h2>车站太挤了</h2><p class="sub">挑战模式下拥挤超过 30 秒就结束本局。旅行模式不会判负。</p>'+
+  '<div class="row"><button class="btn" id="f-again">再来一次</button><button class="btn" id="f-travel">换成旅行模式</button></div>');
+ $('f-again').onclick=function(){loadLevel(game.lvId)};
+ $('f-travel').onclick=function(){save.mode='travel';persist();syncButtons();loadLevel(game.lvId)};
+}
+
+/* ---------- 绘制 ---------- */
+function shapePath(c,shape,x,y,r){
+ c.beginPath();
+ if(shape==='circle')c.arc(x,y,r,0,Math.PI*2);
+ else if(shape==='triangle'){c.moveTo(x,y-r*1.12);c.lineTo(x+r,y+r*.8);c.lineTo(x-r,y+r*.8);c.closePath()}
+ else{var s=r*.9,rr=Math.max(1,r*.14);c.moveTo(x-s+rr,y-s);c.arcTo(x+s,y-s,x+s,y+s,rr);c.arcTo(x+s,y+s,x-s,y+s,rr);c.arcTo(x-s,y+s,x-s,y-s,rr);c.arcTo(x-s,y-s,x+s,y-s,rr);c.closePath()}
+}
+function drawRiver(){
+ if(!hasRiver())return;
+ var x=riverX(),b=bridgeP();
+ ctx.save();
+ ctx.strokeStyle='#c9e6f5';ctx.lineWidth=30;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(x-10,view.t-30);
+ ctx.bezierCurveTo(x+18,view.t+(view.b-view.t)*.3,x-18,view.t+(view.b-view.t)*.7,x+6,view.b+30);
+ ctx.stroke();
+ ctx.strokeStyle='#e8f5fc';ctx.lineWidth=18;ctx.stroke();
+ ctx.fillStyle='#fff';ctx.strokeStyle='#b9a888';ctx.lineWidth=2;
+ ctx.beginPath();ctx.rect(b.x-24,b.y-9,48,18);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#8a7b6e';ctx.font='700 11px "PingFang SC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('桥',b.x,b.y);
+ ctx.restore();
+}
+function drawLines(){
+ game.lines.forEach(function(line,li){
+  if(line.ids.length<2)return;
+  var col=LINE_COLORS[line.colorIdx],off=(li%3-1)*3.5;
+  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  line.segPts.forEach(function(seg){
+   if(seg.length<2)return;
+   ctx.beginPath();
+   seg.forEach(function(p,i){if(i===0)ctx.moveTo(p.x+off,p.y+off);else ctx.lineTo(p.x+off,p.y+off)});
+   ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=13;ctx.stroke();
+   ctx.strokeStyle=col;ctx.lineWidth=7;ctx.globalAlpha=li===game.selected?1:.88;ctx.stroke();ctx.globalAlpha=1;
+  });
+  ctx.restore();
+ });
+ /* 拖拽预览 */
+ if(game.drag&&game.drag.cur&&game.drag.line.ids.length){
+  var ids=game.drag.line.ids,a=pos(ids[ids.length-1]),b=game.drag.cur;
+  ctx.save();ctx.setLineDash([8,7]);ctx.strokeStyle=LINE_COLORS[game.drag.line.colorIdx];ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(a.x,a.y);
+  if(save.lineStyle==='curve'){
+   var prev=ids.length>1?pos(ids[ids.length-2]):null;
+   curveSeg([a,b],prev,null,1/5).forEach(function(q,i){if(i)ctx.lineTo(q.x,q.y)});
+  }else{
+   var m=mid45(a,b);if(m)ctx.lineTo(m.x,m.y);ctx.lineTo(b.x,b.y);
+  }
+  ctx.stroke();ctx.restore();
+ }
+}
+function drawStations(){
+ var lv=game.lv;
+ lv.stations.forEach(function(id){
+  var s=game.stations[id],p=pos(id),r=Math.max(14,Math.min(20,view.w/62));
+  /* 拥挤环 */
+  if(s.waiting.length>CAP){
+   var f=Math.min(1,s.crowd/30);
+   ctx.beginPath();ctx.arc(p.x,p.y,r+9,-Math.PI/2,-Math.PI/2+Math.PI*2*f);
+   ctx.strokeStyle='#e0433c';ctx.lineWidth=4;ctx.lineCap='round';ctx.stroke();
+  }
+   ctx.save();
+   /* 站点只画一层彩色空心轮廓，形状与颜色都落在这一层，不再套内层小站徽 */
+   shapePath(ctx,s.shape,p.x,p.y,r);
+   ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=SHAPE_COLOR[s.shape];ctx.stroke();
+  /* 等车乘客 */
+  var n=Math.min(s.waiting.length,7);
+  for(var i=0;i<n;i++){
+   var a=-Math.PI/2+(i-Math.min(n,6)/2)*.42,wx=p.x+Math.cos(a)*(r+13),wy=p.y+Math.sin(a)*(r+13);
+   shapePath(ctx,s.waiting[i].shape,wx,wy,5.2);
+   ctx.fillStyle=SHAPE_COLOR[s.waiting[i].shape];ctx.fill();
+   ctx.lineWidth=1.2;ctx.strokeStyle='#fff';ctx.stroke();
+  }
+  ctx.font='800 13px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='top';
+  var ty=p.y+r+7;
+  ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.strokeStyle='rgba(255,247,232,.96)';
+  ctx.strokeText(s.name,p.x,ty); /* 车身压过来时站名仍能读清 */
+  ctx.fillStyle='#5b4a3c';ctx.fillText(s.name,p.x,ty);
+  ctx.restore();
+ });
+}
+function drawLoco(c,col,wait,dwell){
+ c.beginPath();c.moveTo(-9.5,-8);c.lineTo(4,-8);c.lineTo(9.5,-3.5);c.lineTo(9.5,3.5);c.lineTo(4,8);c.lineTo(-9.5,8);c.closePath();
+ c.fillStyle=col;c.fill();c.lineWidth=2;c.strokeStyle='#3a2e26';c.stroke();
+ c.fillStyle='#3a2e26';c.beginPath();c.arc(-2,0,2.6,0,Math.PI*2);c.fill();
+ c.fillStyle='#ffe9b8';c.fillRect(6.5,-4,3,3);c.fillRect(6.5,1,3,3);
+ if(wait){c.fillStyle='#e0433c';c.beginPath();c.arc(11,0,4,0,Math.PI*2);c.fill()}
+ else if(dwell){c.fillStyle='#f2b13c';c.beginPath();c.arc(0,-11,3,0,Math.PI*2);c.fill();
+  c.lineWidth=1;c.strokeStyle='#3a2e26';c.stroke()}
+}
+function drawCar(c,col,pass,offset){
+ c.beginPath();c.rect(-11,-8,22,16);
+ c.fillStyle='#fff';c.fill();c.lineWidth=2.4;c.strokeStyle=col;c.stroke();
+ c.strokeStyle='rgba(58,46,38,.13)';c.lineWidth=1;
+ c.beginPath();c.moveTo(-9,-5);c.lineTo(9,-5);c.stroke();
+ for(var i=0;i<CAR_CAP;i++){
+  var px=-6.5+i*6.5,p=pass[offset+i];
+  c.beginPath();c.arc(px,1,4.2,0,Math.PI*2);
+  c.fillStyle='rgba(58,46,38,.07)';c.fill();
+  c.strokeStyle='rgba(58,46,38,.22)';c.lineWidth=.8;c.stroke();
+  if(!p)continue;
+  shapePath(c,p.shape,px,1,3.5);
+  c.fillStyle=SHAPE_COLOR[p.shape];c.fill();
+  c.lineWidth=.9;c.strokeStyle='#fff';c.stroke();
+ }
+}
+function drawTrains(){
+ var SP=CAR_GAP,SCALE=1.3,half=[9.5,11,11];
+ game.lines.forEach(function(line){
+  if(line.ids.length<2||!line.path)return;
+  var col=LINE_COLORS[line.colorIdx];
+  line.trains.forEach(function(tr){
+   var segStart=0;
+   for(var k=0;k<tr.seg;k++)segStart+=(line.segLens[k]||0);
+    var dHead=segStart+(tr.dir>0?tr.t:1-tr.t)*(line.segLens[tr.seg]||1);
+    var flip=tr.dir>0?0:Math.PI,units=[];
+   for(var u=0;u<3;u++){
+    var q=pointAt(line,dHead-tr.dir*u*SP);
+    units.push({x:q.x,y:q.y,ang:q.angle+flip});
+   }
+    /* 车钩：两节各按自己的朝向伸出短杆，中间一个铰接点，弯道处连成折线 */
+    ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    for(var ci=0;ci<2;ci++){
+     var A=units[ci],B=units[ci+1];
+     var ax=A.x-Math.cos(A.ang)*half[ci]*SCALE,ay=A.y-Math.sin(A.ang)*half[ci]*SCALE;
+     var bx=B.x+Math.cos(B.ang)*half[ci+1]*SCALE,by=B.y+Math.sin(B.ang)*half[ci+1]*SCALE;
+     var mx=(ax+bx)/2,my=(ay+by)/2;
+     ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(mx,my);ctx.lineTo(bx,by);
+     ctx.strokeStyle='#fff';ctx.lineWidth=5.6;ctx.stroke();
+     ctx.strokeStyle='#3a2e26';ctx.lineWidth=2.6;ctx.stroke();
+     ctx.fillStyle='#3a2e26';ctx.beginPath();ctx.arc(mx,my,3.2,0,Math.PI*2);ctx.fill();
+     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(mx,my,1.2,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+    /* 从车尾往车头画，车头压在最上层，弯道上不会显得被车厢盖住 */
+    for(var u2=2;u2>=0;u2--){
+    var U=units[u2];
+    ctx.save();ctx.translate(U.x,U.y);ctx.rotate(U.ang);ctx.scale(SCALE,SCALE);
+    if(u2===0)drawLoco(ctx,col,tr.wait>0,tr.dwell>0);
+    else drawCar(ctx,col,tr.pass,(u2-1)*CAR_CAP);
+    ctx.restore();
+   }
+  });
+ });
+}
+
+function draw(){
+ ctx.clearRect(0,0,view.w,view.h);
+ ctx.save();
+ ctx.translate(view.w/2+cam.x,view.h/2+cam.y);
+ ctx.scale(cam.k,cam.k);
+ ctx.translate(-view.w/2,-view.h/2);
+ drawRiver();drawLines();drawStations();drawTrains();
+ ctx.restore();
+}
+
+/* ---------- 界面 ---------- */
+function tipText(){
+ if(!game.lv)return'';
+ if(game.lv.rule==='tutorial'){
+  return ['① 按住一个车站，拖到另一个车站，连成一条线',
+   '② 看，小火车自己开起来了','③ 客人上车啦','④ 送到同形状的站，就算送达',
+   '真棒！接着把剩下的客人都送到'][Math.min(4,game.tutorialStep)];
+ }
+ return game.lv.ruleText;
+}
+var tipTimer=null;
+function showTip(txt,hold){
+ var el=$('tip');el.textContent=txt;el.classList.remove('hide');
+ clearTimeout(tipTimer);
+ if(!hold)tipTimer=setTimeout(function(){el.classList.add('hide')},9000);
+}
+var toastTimer=null;
+function toast(txt){if(HEADLESS)return;var el=$('toast');el.textContent=txt;el.classList.add('on');
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('on')},1900)}
+function hud(){
+ if(!game.lv)return;
+ $('lv-name').textContent=game.lv.line+' · '+game.lv.name;
+ $('score').textContent=game.delivered;$('target').textContent=game.lv.target;
+ var h='';
+ game.lines.forEach(function(l,i){
+  h+='<button class="chip'+(i===game.selected?' sel':'')+'" data-li="'+i+'"><i style="background:'+LINE_COLORS[l.colorIdx]+'"></i>'+
+    '线 '+(i+1)+' <em>'+l.ids.length+' 站 · '+l.trains.length+' 车</em></button>';
+ });
+ if(!game.lines.length)h='<span class="hint" style="margin:0">还没有线路，拖两个车站画一条</span>';
+ $('chips').innerHTML=h;
+ Array.prototype.forEach.call($('chips').querySelectorAll('[data-li]'),function(b){
+  b.onclick=function(){game.selected=+b.getAttribute('data-li');hud()};
+ });
+ $('b-train').disabled=game.pool<=0||!game.lines.length;
+ $('b-move').disabled=game.lines.length<2;
+ $('b-del').disabled=!game.lines.length;
+ $('hint').textContent='可画线路 '+Math.max(0,game.lineQuota-game.lines.length)+' 条 · 空闲列车 '+game.pool+' 列 · 每条线最多 '+game.lv.maxStations+' 站 · '+game.lv.ruleText;
+}
+function syncButtons(){
+ $('b-mode').textContent=save.mode==='challenge'?'挑战':'旅行';
+ $('b-mode').classList.toggle('on',save.mode==='challenge');
+ $('b-sound').textContent=save.sound?'声音 开':'声音 关';
+ $('b-slow').classList.toggle('on',game.slow);
+ $('b-style').textContent=save.lineStyle==='curve'?'曲线':'折线';
+ $('b-style').classList.toggle('on',save.lineStyle==='curve');
+ $('b-pause').classList.toggle('on',game.paused);
+ $('b-pause').textContent=game.paused?'继续':'暂停';
+}
+function openOverlay(html){$('box').innerHTML=html;$('overlay').classList.remove('hidden')}
+function closeOverlay(){$('overlay').classList.add('hidden')}
+function overlayOpen(){return!$('overlay').classList.contains('hidden')}
+function showLevels(){
+ var h='<h2>选一关</h2><p class="sub">九关分三段：先走詹天佑的京张铁路，再沿北京南到烟台的海滨线，最后铺开环渤海全图，往北戴河、葫芦岛和大连去。站名都取自真实车站，线路和调度是游戏化演绎。体验版九关都能直接选。</p><div class="lv-grid">';
+ LEVELS.forEach(function(l){
+  var s=save.stars[l.id]||0,st='';for(var i=0;i<3;i++)st+=i<s?'★':'☆';
+  h+='<button class="lv'+(game.lvId===l.id?' cur':'')+'" data-id="'+l.id+'"><b>'+
+   String(l.id).padStart(2,'0')+' '+l.name+'</b><span>'+l.stations.length+' 站 · 送达 '+l.target+' 位</span><br><span class="st">'+st+'</span></button>';
+ });
+ h+='</div><p class="note">第一关教拖线和上下客，接着依次加方形站、换乘、挪车、过河的桥、会车红灯。第七关把线路拉长到烟台，第八关认清北京四座大站，第九关把全图缩成一座北京站，三条线分别往大同、烟台、大连方向铺。</p>'+
+  '<div class="row"><button class="btn" id="lv-close">回到游戏</button></div>';
+ openOverlay(h);
+ Array.prototype.forEach.call($('box').querySelectorAll('[data-id]'),function(b){
+  b.onclick=function(){loadLevel(+b.getAttribute('data-id'))};
+ });
+ $('lv-close').onclick=closeOverlay;
+}
+function showHelp(){
+ openOverlay('<h2>怎么玩</h2><p class="sub">给小火车铺铁路，把客人送到形状一样的车站。</p>'+
+ '<h3>画线</h3><p>按住一个车站拖到另一个车站，就多一段线路。从线路末端接着拖可以延长，拖回上一站可以撤销。每条线最多连几个站由关卡决定，站多了就另画一条，让两条线共用一个站，本线到不了的客人好在那里换车。底部点线路色卡选中它，再按「＋ 列车」「挪车」「删线」调度。顶部「折线 / 曲线」按钮随时切换铺线画法：折线只走直线和 45 度角，曲线用贝塞尔弧把转角接圆。两种画法的车速、停站和上下客规则完全一样，选好的画法会记住，切换时火车留在原来的路程上，不会跳回起点。环渤海全图比屏幕大：在空白处按住拖动可以平移地图，滚轮或双指捏合缩放，点「＋」「－」也能缩放，「全图」回到能看整张的大小。</p>'+
+ '<h3>客人</h3><p>站台旁的小形状是客人想去的车站。圆形客人去圆站，三角客人去三角站。这条线上有客人要去的形状，客人直接上车；没有的话，只要沿途有和别的线共用的车站、那条线能到目的地，客人就先坐到共站再换车。已经站在共站的客人不上绕路车，留在原地等能直达的那趟。车站只有一层空心轮廓，形状和颜色都在轮廓上；客人是实心彩色小形状，方形在小尺寸下也保持直角，不和圆形混淆。每列车挂两节车厢，每节最多坐 3 位客人，车厢里画着他们要去的形状。车头、两节车厢在弯道上各自偏转，中间用一截能折的短车钩连着。快进站时火车会慢慢减速，停稳后客人一位一位下车、再一位一位上车，人越多停得越久；出站再慢慢加速。线路上匀速跑，长线段多跑一会儿，不会跑得更快。</p>'+
+ '<h3>两种模式</h3><p>旅行模式不会判负，车站挤了只提醒；挑战模式到客更快，拥挤超过 30 秒结束本局。随时可以暂停、慢速、重来。</p>'+
+ '<h3>给家长的话</h3><p>这个游戏练的是路径规划、形状匹配和资源取舍。站名取自京张铁路、京包通道上的大同与乌兰察布、北京南到烟台、北京到北戴河与大连这些通道上的真实车站；西直门是北京北站的旧名，1988 年更名，两者不会在同一关当作两座站。车型沿用「小小火车迷」图鉴里的真实车号，但线路和调度规则是游戏化演绎，不代表真实铁路作业规程。进度只存在这台设备的浏览器里，没有账号、广告和联网请求。</p>'+
+ '<div class="row"><button class="btn" id="help-close">知道了</button></div>');
+ $('help-close').onclick=closeOverlay;
+}
+function showGarage(){
+ var h='<h2>我的车库</h2><p class="sub">通关解锁车型。车号沿用「小小火车迷」图鉴里的六组真实车号。</p><div class="cars">';
+ TRAINS.forEach(function(t,i){
+  var got=save.cars.indexOf(i)>=0;
+  h+='<div class="car'+(got?'':' locked')+'"><b>'+(got?t.model:'？？？')+'</b><span>'+(got?t.nick+' · '+t.kind:'通关解锁')+'</span></div>';
+ });
+ h+='</div><p class="note">第一版车库只列文字车号，实拍缩略图和跳到 /railfan/ 看三维车的链接放在下一版。站名出处：国铁集团《京张铁路车站站匾趣谈》、北京市重点站区管委会、12306 时刻表、中国铁路沈阳局集团列车公告；大同与乌兰察布按京包通道补入。</p>'+
+ '<div class="row"><button class="btn" id="car-close">回到游戏</button></div>';
+ openOverlay(h);$('car-close').onclick=closeOverlay;
+}
+
+/* ---------- 事件 ---------- */
+cv.addEventListener('pointerdown',function(e){
+ initAudio();if(overlayOpen())return;
+ var p=evtPt(e);pointers[e.pointerId]=p;
+ var ids=Object.keys(pointers);
+ if(ids.length>=2){
+  if(game.drag)finishDrag(null);game.pan=null;
+  var a=pointers[ids[0]],b=pointers[ids[1]];
+  pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:cam.k};
+  return;
+ }
+ var sid=hitStation(p);
+ try{cv.setPointerCapture(e.pointerId)}catch(err){}
+ if(sid){startDrag(sid);game.drag.cur=unproject(p)}
+ else game.pan={x:p.x,y:p.y,ox:cam.x,oy:cam.y};
+});
+cv.addEventListener('pointermove',function(e){
+ var p=evtPt(e);
+ if(pointers[e.pointerId])pointers[e.pointerId]=p;
+ if(pinch){
+  var ids=Object.keys(pointers);
+  if(ids.length>=2){
+   var a=pointers[ids[0]],b=pointers[ids[1]];
+   zoomTo(pinch.k*(Math.hypot(a.x-b.x,a.y-b.y)||1)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);
+  }
+  return;
+ }
+ if(game.drag){game.drag.cur=unproject(p);return}
+ if(game.pan){cam.x=game.pan.ox+p.x-game.pan.x;cam.y=game.pan.oy+p.y-game.pan.y;clampCam()}
+});
+cv.addEventListener('pointerup',function(e){
+ var p=evtPt(e);delete pointers[e.pointerId];
+ if(Object.keys(pointers).length<2)pinch=null;
+ if(game.drag)finishDrag(hitStation(p));
+ game.pan=null;
+});
+cv.addEventListener('pointercancel',function(e){
+ delete pointers[e.pointerId];pinch=null;
+ if(game.drag)finishDrag(null);game.pan=null;
+});
+cv.addEventListener('wheel',function(e){
+ e.preventDefault();zoomTo(cam.k*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY);
+},{passive:false});
+cv.addEventListener('dblclick',function(){fitView()});
+$('b-levels').onclick=showLevels;
+$('b-help').onclick=showHelp;
+$('b-garage').onclick=showGarage;
+$('b-mode').onclick=function(){
+ initAudio();save.mode=save.mode==='travel'?'challenge':'travel';persist();syncButtons();
+ toast(save.mode==='challenge'?'挑战模式：拥挤会结束本局':'旅行模式：不会判负');
+ loadLevel(game.lvId);
+};
+$('b-sound').onclick=function(){initAudio();save.sound=!save.sound;persist();syncButtons()};
+$('b-slow').onclick=function(){game.slow=!game.slow;syncButtons()};
+$('b-style').onclick=function(){initAudio();switchLineStyle()};
+$('b-zoomin').onclick=function(){zoomTo(cam.k*1.25,view.w/2,view.h/2)};
+$('b-zoomout').onclick=function(){zoomTo(cam.k/1.25,view.w/2,view.h/2)};
+$('b-viewreset').onclick=function(){fitView();if(!HEADLESS)toast('回到全图')};
+$('b-pause').onclick=function(){game.paused=!game.paused;syncButtons()};
+$('b-train').onclick=function(){initAudio();if(addTrain(game.lines[game.selected])){sfx('line');hud()}else toast('没有空闲列车了')};
+$('b-move').onclick=function(){
+ if(game.lines.length<2)return;
+ var cur=game.lines[game.selected],next=game.lines[(game.selected+1)%game.lines.length];
+ if(!cur.trains.length){toast('这条线上没有车');return}
+ var tr=cur.trains.pop();tr.seg=0;tr.t=0;tr.dir=1;tr.v=0;next.trains.push(tr);
+ game.selected=game.lines.indexOf(next);sfx('line');hud();toast('列车挪到了另一条线');
+};
+$('b-del').onclick=function(){removeLine(game.lines[game.selected]);sfx('arrive')};
+$('b-restart').onclick=function(){loadLevel(game.lvId)};
+$('overlay').addEventListener('click',function(e){if(e.target===$('overlay')&&!game.paused)closeOverlay()});
+addEventListener('keydown',function(e){
+ if(e.key==='Escape'){closeOverlay();game.paused=false;syncButtons()}
+ if(e.key===' '){e.preventDefault();game.paused=!game.paused;syncButtons()}
+});
+addEventListener('resize',resize);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&!game.result)game.paused=true;syncButtons()});
+
+/* ---------- 自检（headless 验证用） ---------- */
+function runSelfTest(){
+ var out=[];
+ try{
+  LEVELS.forEach(function(lv){
+   loadLevel(lv.id);
+   autoLayLines();
+game.tutorialDone=true;
+   for(var k=0;k<360*30;k++)step(1/30);
+   out.push({lv:lv.id,name:lv.name,stations:lv.stations.length,maxPerLine:lv.maxStations,lines:game.lines.length,
+    trains:game.lines.reduce(function(a,l){return a+l.trains.length},0),
+    delivered:game.delivered,target:lv.target,result:!!game.result,failed:!!game.failed,
+    crowd:Math.round(game.crowdSec),transfers:game.events.transfers||0,secs:Math.round(game.elapsed)});
+  });
+  /* 两种铺线方式各跑一遍终局，都要能送够人 */
+  var savedStyle=save.lineStyle,styles=[];
+  ['angle','curve'].forEach(function(st){
+   save.lineStyle=st;loadLevel(LEVELS.length);autoLayLines();game.tutorialDone=true;
+   for(var q=0;q<360*30;q++)step(1/30);
+   styles.push({style:st,delivered:game.delivered,target:LEVELS[LEVELS.length-1].target,
+    ok:!!game.result,segPts:game.lines[0]?game.lines[0].segPts[0].length:0,
+    pathLen:Math.round(game.lines[0]?game.lines[0].pathLen:0)});
+  });
+  /* 切换按整条路径的弧长比例重新落位，列车不跳回起点 */
+  save.lineStyle='angle';loadLevel(LEVELS.length);autoLayLines();game.tutorialDone=true;
+  for(var q=0;q<30*30;q++)step(1/30);
+  var L0=game.lines[0],tr0=L0&&L0.trains[0];
+  var ratioOf=function(line,tr){if(!line||!tr)return 0;var base=0;
+   for(var z=0;z<tr.seg;z++)base+=(line.segLens[z]||0);
+   return (base+(tr.dir>0?tr.t:1-tr.t)*(line.segLens[tr.seg]||1))/(line.pathLen||1)};
+  var before=+ratioOf(L0,tr0).toFixed(3);
+  switchLineStyle();
+  var after=+ratioOf(L0,tr0).toFixed(3),
+   segOk=L0?L0.trains.every(function(t){return t.seg>=0&&t.seg<L0.segLens.length&&t.t>=0&&t.t<=1}):false;
+  out.push({lineStyles:styles,switch:{to:save.lineStyle,ratioBefore:before,ratioAfter:after,segOk:segOk}});
+  save.lineStyle=savedStyle;persist();syncButtons();
+  /* 加减速与停靠连续性：起步加速、靠站减速、停站不动、出站再加速、折返编组不瞬移 */
+  save.lineStyle='angle';loadLevel(2);autoLayLines();game.tutorialDone=true;
+  var DL=game.lines[0],DT=DL&&DL.trains[0];
+  var headD=function(line,tr){var b=0;for(var i=0;i<tr.seg;i++)b+=(line.segLens[i]||0);
+   return b+(tr.dir>0?tr.t:1-tr.t)*(line.segLens[tr.seg]||1)};
+  var fleet=function(line,tr){var d=headD(line,tr);
+   return [d,d-tr.dir*CAR_GAP,d-tr.dir*2*CAR_GAP].sort(function(a,b){return a-b})};
+  var vsIn=[],vsOut=[],jIn=null,jOut=null,drift=null,shift=null;
+  if(DT){
+   for(var q=0;q<30*90;q++){
+    var wasD=DT.dwell>0,d0=headD(DL,DT),v0=DT.v||0;
+    step(1/30);
+    var d1=headD(DL,DT);
+    if(!wasD&&DT.dwell>0){
+     jIn=Math.abs(d1-d0);
+     var f0=fleet(DL,DT),lastD=d1;
+     for(var w=0;w<30*20&&DT.dwell>0;w++){lastD=headD(DL,DT);step(1/30)}
+     drift=Math.abs(lastD-d1);
+     jOut=Math.abs(headD(DL,DT)-lastD);
+     var f1=fleet(DL,DT);
+     shift=Math.max(Math.abs(f0[0]-f1[0]),Math.abs(f0[1]-f1[1]),Math.abs(f0[2]-f1[2]));
+     for(var w2=0;w2<14;w2++){vsOut.push(+((DT.v||0).toFixed(1)));step(1/30)}
+     break;
+    }
+    if(v0>0)vsIn.push(+v0.toFixed(1));
+   }
+  }
+  var appr=vsIn.slice(-14);
+  /* 端点折返：车头换到编组另一端，三节位置保持连续 */
+  loadLevel(2);autoLayLines();
+  var EL=game.lines[0],ET=EL&&EL.trains[0],turnShift=null;
+  if(EL&&ET&&EL.ids.length>=2){
+   ET.seg=EL.ids.length-2;ET.dir=1;ET.t=1;
+   var fa=fleet(EL,ET);depart(EL,ET);var fb=fleet(EL,ET);
+   turnShift=+Math.max(Math.abs(fa[0]-fb[0]),Math.abs(fa[1]-fb[1]),Math.abs(fa[2]-fb[2])).toFixed(2);
+  }
+  out.push({docking:{
+   vStart:vsIn.slice(0,8),vApproach:appr,vLeave:vsOut,
+   jumpIn:jIn===null?null:+jIn.toFixed(2),dwellDrift:drift===null?null:+drift.toFixed(2),
+   jumpOut:jOut===null?null:+jOut.toFixed(2),
+   fleetShift:shift===null?null:+shift.toFixed(2),turnShift:turnShift,
+   braking:appr.length>2&&appr[0]>appr[appr.length-1],
+   launching:vsOut.length>2&&vsOut[0]<vsOut[vsOut.length-1]
+  }});
+  /* 上车两层：本线直达优先；本线到不了但沿途有共站能换到目标形状时先坐过去；已在共站则等直达车 */
+  game.stations.__tA={shape:'circle',waiting:[]};
+  game.stations.__tX={shape:'circle',waiting:[]};
+  game.stations.__tC={shape:'triangle',waiting:[]};
+  var L1={id:901,ids:['__tA','__tX'],segPts:[],segLens:[],trains:[{}]},
+      L2={id:902,ids:['__tX','__tC'],segPts:[],segLens:[],trains:[{}]};
+  game.lines=[L1,L2];
+  var pDirect={shape:'circle'},pVia={shape:'triangle'},pNone={shape:'square'};
+  var direct=lineCanReach(L1,pDirect,'__tA'),
+      via=lineCanReach(L1,pVia,'__tA'),
+      noPath=lineCanReach(L1,pNone,'__tA'),
+      atHubNoBoard=lineCanReach(L1,pVia,'__tX'),
+      hubDirect=lineCanReach(L2,pVia,'__tX');
+  game.stations.__tA.waiting=[pDirect,pVia,pNone];
+  var bq=boardQueue(L1,{pass:[],dwellSid:'__tA'});
+  var pRide={shape:'triangle',from:'__tA',via:true};
+  var trX={pass:[pRide],dwellSid:'__tX',dwell:0,dwellT:0,dwellPhase:'',dwellOut:[],dwellIn:null};
+  beginDwell(L1,trX,'__tX');
+  out.push({boarding:{direct:direct,via:via,noPath:noPath,
+   atHubNoBoard:atHubNoBoard,hubDirect:hubDirect,
+   queue:bq.map(function(x){return x.p.shape+'/'+x.kind}),
+   dropAtHub:trX.dwellOut.map(function(o){return o.kind})}});
+  /* 换乘端到端：本线没有三角站，客人先坐到共站沙河，下车换另一条线到青龙桥，最后真的送达 */
+  loadLevel(3);game.tutorialDone=true;
+  game.lv=Object.assign({},game.lv,{spawnEvery:0}); /* 关掉自动来客，只盯这一位客人 */
+  game.lines=[];game.lineSeq=0;game.pool=2;game.delivered=0;
+  var mkLine=function(ids){
+   var l={id:++game.lineSeq,colorIdx:0,ids:ids.slice(),segPts:[],segLens:[],trains:[]};
+   game.lines.push(l);addTrain(l);buildLine(l);return l;
+  };
+  mkLine(['xzm','sh','nk']);  /* 圆、圆、方，没有三角 */
+  mkLine(['sh','qlq']);       /* 圆、三角，共用沙河 */
+  var solo={shape:'triangle',born:0};
+  game.stations['xzm'].waiting=[solo];
+  for(var q=0;q<30*180;q++)step(1/30);
+  var stillWaiting=game.stations['xzm'].waiting.indexOf(solo)>=0;
+  var onAnyTrain=game.lines.some(function(l){return l.trains.some(function(t){return t.pass.indexOf(solo)>=0})});
+  out.push({transferTrip:{delivered:game.delivered,stillWaiting:stillWaiting,
+   stuckOnTrain:onAnyTrain,secs:180}});
+  /* 未连线站点也会缓慢来客：不铺任何线跑 60 秒，看空白站等到了多少人 */
+  loadLevel(3);game.tutorialDone=true;
+  for(var q=0;q<30*60;q++)step(1/30);
+  var idleCount=0;
+  LEVELS[2].stations.forEach(function(id){idleCount+=game.stations[id].waiting.length});
+  out.push({idleSpawn:{secs:60,lines:game.lines.length,waiting:idleCount}});
+  /* 大地图比例尺与相机：站点间距拉大、缩放围绕指针、全图能复位 */
+  loadLevel(9);
+  var dBig=Math.hypot(pos('bjz').x-pos('ts').x,pos('bjz').y-pos('ts').y);
+  var ms=view.mapScale;view.mapScale=1;
+  var dBase=Math.hypot(pos('bjz').x-pos('ts').x,pos('bjz').y-pos('ts').y);
+  view.mapScale=ms;
+  var anchor={x:view.w*.62,y:view.h*.48},base0=unproject(anchor);
+  zoomTo(1.6,anchor.x,anchor.y);
+  var base1=unproject(anchor),drift=Math.hypot(base1.x-base0.x,base1.y-base0.y);
+  var zoomK=cam.k;
+  fitView();
+  out.push({camera:{mapScale:ms,distanceRatio:+(dBig/dBase).toFixed(2),
+   zoomK:+zoomK.toFixed(2),anchorDrift:+drift.toFixed(2),
+   fitK:+cam.k.toFixed(2),fitX:cam.x,fitY:cam.y}});
+  /* 平移缩放后，站点热区仍要能准确命中 */
+  loadLevel(2);cam.x=140;cam.y=-60;cam.k=1.4;
+  var u=pos('sh'),sx=(u.x-view.w/2)*cam.k+view.w/2+cam.x,
+   sy=(u.y-view.h/2)*cam.k+view.h/2+cam.y;
+  out.push({cameraHit:{expect:'sh',got:hitStation({x:sx,y:sy}),ok:hitStation({x:sx,y:sy})==='sh'}});
+  /* 站距分档：前两关与基准一致，第三关起明显拉开，末关最大 */
+  var spacing=[];
+  [1,2,3,5,6,8,9].forEach(function(id){
+   loadLevel(id);
+   var ids=game.lv.stations;
+   var spanOf=function(){
+    var xs=ids.map(function(q){return pos(q).x}),ys=ids.map(function(q){return pos(q).y});
+    return Math.hypot(Math.max.apply(null,xs)-Math.min.apply(null,xs),
+                      Math.max.apply(null,ys)-Math.min.apply(null,ys));
+   };
+   var now=spanOf(),ms=view.mapScale,sp=view.spreadPad;
+   view.mapScale=1;view.spreadPad=0;
+   var base=spanOf();
+   view.mapScale=ms;view.spreadPad=sp;
+   spacing.push({lv:id,ratio:+(now/base).toFixed(2)});
+  });
+  out.push({spacing:spacing});
+  /* 桥与河：桥落在站点高度范围内、离画布顶端足够远，跨河段真的经过桥点 */
+  loadLevel(6);
+  var b=bridgeP(),ys6=game.lv.stations.map(function(q){return pos(q).y});
+  var yMin=Math.min.apply(null,ys6),yMax=Math.max.apply(null,ys6);
+  var cross={ids:['tjn','dzd'],trains:[],segPts:[],segLens:[]};buildLine(cross);
+  out.push({bridge:{lv:6,y:Math.round(b.y),topGap:Math.round(b.y-view.t),
+   inRange:b.y>yMin&&b.y<yMax,crossSegPts:cross.segPts[0].length,
+   hasBridgePt:cross.segPts[0].some(function(q){return Math.abs(q.y-b.y)<1})}});
+  /* 真实指针拖线路径 */
+  loadLevel(2);
+  var ev=function(type,x,y){var e=new Event(type,{bubbles:true});e.clientX=x;e.clientY=y;e.pointerId=1;return e};
+  var p1=pos('xzm'),p2=pos('qh');
+  cv.dispatchEvent(ev('pointerdown',p1.x,p1.y));
+  cv.dispatchEvent(ev('pointerup',p2.x,p2.y));
+  var fl=game.lines[0];
+  out.push({input:'pointer',lines:game.lines.length,firstLine:fl?fl.ids.join('>'):'',
+   trains:fl?fl.trains.length:0,ok:!!fl&&fl.ids.length===2&&fl.trains.length===1});
+  /* 三个弹窗 */
+  showLevels();var a1=$('box').innerHTML.indexOf('西直门')>=0;closeOverlay();
+  showHelp();var a2=$('box').innerHTML.indexOf('给家长的话')>=0;closeOverlay();
+  showGarage();var a3=$('box').innerHTML.indexOf('DF4C')>=0;closeOverlay();
+  out.push({ui:{levels:a1,help:a2,garage:a3},viewport:{w:innerWidth,h:innerHeight}});
+ }catch(e){out.push({error:String(e),stack:e.stack})}
+ var el=$('selftest-out');el.hidden=false;el.textContent='SELFTEST '+JSON.stringify(out);
+}
+
+/* ---------- 演示模式：本地预览用，自动铺线并快进 40 秒 ---------- */
+function autoLayLines(){
+ /* 终局按真实走向铺三条放射线，三条线共用北京站，客人在那儿换能直达的车，自检与演示都能看清布局 */
+ if(game.lv.autoGroups){
+  game.lv.autoGroups.forEach(function(g){
+   if(game.lines.length>=game.lineQuota)return;
+   var line=createLine(g[0]);
+   for(var i=1;i<g.length&&line.ids.length<game.lv.maxStations;i++)line.ids.push(g[i]);
+   buildLine(line);addTrain(line);
+  });
+  for(var n=0;game.pool>0&&game.lines.length;n++){
+   if(!addTrain(game.lines[n%game.lines.length]))break;
+  }
+  return;
+ }
+ var ids=game.lv.stations,per=Math.min(game.lv.maxStations,ids.length),start=0,busy=null;
+ /* 有多条线路额度时，别让一条线吃满全图，至少铺出两条共站的线 */
+ if(game.lineQuota>1&&ids.length>3)per=Math.max(2,Math.min(per,Math.ceil(ids.length/2)+1));
+ while(start<ids.length-1&&game.lines.length<game.lineQuota){
+  var end=Math.min(ids.length,start+per);
+  var a=createLine(ids[start]);
+  for(var i=start+1;i<end;i++)a.ids.push(ids[i]);
+  buildLine(a);addTrain(a);busy=a;
+  if(end>=ids.length)break;
+  start=end-1;
+ }
+ while(busy&&game.pool>0&&addTrain(busy)){}
+}
+function setupDemo(){
+ var m=location.search.match(/demo=(\d+)/),id=m?+m[1]:2;
+ var sm=location.search.match(/style=(angle|curve)/);if(sm)save.lineStyle=sm[1];
+ loadLevel(Math.max(1,Math.min(LEVELS.length,id)));
+ autoLayLines();
+ game.tutorialDone=true;
+ for(var k=0;k<40*30;k++)step(1/30);
+ game.paused=false;hud();syncButtons();
+ if(/fit=1/.test(location.search))fitView(); /* 本地对比截图用 */
+}
+
+/* ---------- 启动 ---------- */
+var last=0;
+function frame(ts){
+ if(!last)last=ts;
+ var dt=Math.min((ts-last)/1000,.05);last=ts;
+ if(!HEADLESS&&!overlayOpen()&&!game.paused&&!game.result&&!game.failed)step(dt);
+ if(!HEADLESS)draw();
+ requestAnimationFrame(frame);
+}
+newGame(LEVELS[0]);
+syncButtons();
+if(DEMO)setupDemo();
+requestAnimationFrame(frame);
+if(HEADLESS)runSelfTest();
+</script>
+</body>
+</html>

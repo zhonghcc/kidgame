@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>童趣学园 Kid Game · 孩子的学习小游戏</title>
-<meta name="description" content="给孩子做的英语、乐理学习小游戏，打开即玩，不用注册。">
+<meta name="description" content="给孩子做的英语、乐理、铁路画线调度、课堂白板和科普小游戏，打开即玩，不用注册。">
 <meta name="theme-color" content="#fff7e8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -66,6 +66,7 @@ h1 .ch:nth-child(4){color:#4aa3ff;transform:translateY(-2px) rotate(5deg)}
 .t-raz{--tone:60,196,124;--deep:#1d9a5a}
 .t-board{--tone:127,119,221;--deep:#5a52b8}
 .t-wonder{--tone:29,158,117;--deep:#0f7a58}
+.t-minirail{--tone:214,126,62;--deep:#a9541f}
 .icon{grid-row:1 / span 3;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:20px;background:rgba(var(--tone),.14)}
 .icon svg{width:50px;height:50px}
 .tile:hover .icon svg{animation:wiggle .5s ease}
@@ -108,7 +109,7 @@ h1 .ch:nth-child(4){color:#4aa3ff;transform:translateY(-2px) rotate(5deg)}
 }
 @media (min-width:960px){
   .hero{padding-top:8px}
-  .grid{grid-template-columns:repeat(3,1fr);gap:20px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:20px}
   .tile{padding:20px 14px 18px}
   .icon{width:82px;height:82px;border-radius:24px;margin:0 auto 12px}
   .icon svg{width:52px;height:52px}
@@ -177,6 +178,12 @@ h1 .ch:nth-child(4){color:#4aa3ff;transform:translateY(-2px) rotate(5deg)}
       <span class="title">好奇口袋</span>
       <span class="desc">老师讲的自然和科学，看板书、听句子，再把例子分一分</span>
       <span class="foot-row"><span class="tags"><span class="tag">课堂科普</span><span class="tag">按课更新</span></span><span class="go">开始玩 ›</span></span>
+    </a>
+    <a class="tile t-minirail" href="minirail/">
+      <span class="icon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 29h12l10-11h6" fill="none" stroke="#C9762F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="10.5" y="26.7" width="6" height="4.6" rx="1.3" fill="#A9541F"/><circle cx="6" cy="29" r="4.2" fill="#fff" stroke="#E24B4A" stroke-width="2.5"/><rect x="14" y="25" width="8" height="8" rx="1.5" fill="#fff" stroke="#3B7BE8" stroke-width="2.5"/><path d="M28 14.2 32.6 22h-9.2z" fill="#fff" stroke="#1F9D63" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
+      <span class="title">纸上铁路</span>
+      <span class="desc">拖动车站连成铁路，让小火车把客人送到对应形状的站，从京张铁路一路铺到环渤海</span>
+      <span class="foot-row"><span class="tags"><span class="tag">画线</span><span class="tag">调度</span></span><span class="go">开始玩 ›</span></span>
     </a>
   </main>
 
